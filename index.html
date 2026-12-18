@@ -1,0 +1,577 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2563eb">
+
+    <title>Budget Planner | Personal Finance</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="sidebar">
+
+            <a href="#overview" class="brand">
+
+                <span class="brand-icon" aria-hidden="true">₱</span>
+
+                <span class="brand-text">
+                    <strong>Budget Planner</strong>
+                    <small>Personal Finance</small>
+                </span>
+
+            </a>
+
+            <p class="nav-label">WORKSPACE</p>
+
+            <nav class="navigation" aria-label="Main navigation">
+
+                <a href="#overview" class="nav-link active">
+                    <span class="nav-icon" aria-hidden="true">▦</span>
+                    Overview
+                </a>
+
+                <a href="#transactions" class="nav-link">
+                    <span class="nav-icon" aria-hidden="true">↕</span>
+                    Transactions
+                </a>
+
+                <a href="#budget-limits" class="nav-link">
+                    <span class="nav-icon" aria-hidden="true">◎</span>
+                    Budget Limits
+                </a>
+
+                <a href="#category-section" class="nav-link">
+                    <span class="nav-icon" aria-hidden="true">◉</span>
+                    Categories
+                </a>
+
+                <a href="#reports" class="nav-link">
+                    <span class="nav-icon" aria-hidden="true">↓</span>
+                    Reports
+                </a>
+
+                <a href="#history" class="nav-link">
+                    <span class="nav-icon" aria-hidden="true">▤</span>
+                    Budget History
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <span class="storage-indicator" aria-hidden="true"></span>
+
+                <div>
+                    <strong>Local Workspace</strong>
+                    <p>Data stored in your browser</p>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard" id="overview">
+
+            <!-- PAGE HEADER -->
+            <header class="page-header">
+
+                <div class="welcome">
+
+                    <span class="eyebrow">PERSONAL FINANCE</span>
+
+                    <h1>Financial Overview</h1>
+
+                    <p>Manage your money. Build better spending habits.</p>
+
+                    <p id="storage-message" role="status"></p>
+
+                </div>
+
+                <div class="month-section">
+
+                    <label for="budget-month">Budget Period</label>
+
+                    <input
+                        type="month"
+                        id="budget-month"
+                        min="0001-01"
+                        max="9999-12"
+                        required
+                    >
+
+                    <p id="selected-month"></p>
+
+                </div>
+
+            </header>
+
+
+            <!-- FINANCIAL SUMMARY -->
+            <section class="summary-cards" aria-label="Financial summary">
+
+                <article class="card balance-card">
+
+                    <div class="card-top">
+                        <h3>Remaining Balance</h3>
+                        <span class="metric-icon" aria-hidden="true">₱</span>
+                    </div>
+
+                    <h2 id="remaining-balance">₱0.00</h2>
+
+                    <div class="balance-track" aria-hidden="true">
+                        <div id="balance-progress"></div>
+                    </div>
+
+                    <p id="balance-caption">No income recorded</p>
+
+                </article>
+
+                <article class="card income-card">
+
+                    <div class="card-top">
+                        <h3>Monthly Income</h3>
+                        <span class="metric-icon" aria-hidden="true">↙</span>
+                    </div>
+
+                    <h2 id="monthly-income">₱0.00</h2>
+
+                    <p>Total recorded income for this month</p>
+
+                </article>
+
+                <article class="card spending-card">
+
+                    <div class="card-top">
+                        <h3>Total Expenses</h3>
+                        <span class="metric-icon" aria-hidden="true">↗</span>
+                    </div>
+
+                    <h2 id="total-expenses">₱0.00</h2>
+
+                    <p>Total recorded monthly spending</p>
+
+                </article>
+
+            </section>
+
+
+            <!-- FINANCIAL CHARTS -->
+            <section class="charts-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Financial Analytics</h2>
+                        <p class="section-description">
+                            Understand where your money goes.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+
+                    <article class="chart-card">
+
+                        <h3>Expense Distribution</h3>
+
+                        <p class="chart-subtitle">
+                            Share of expenses by category
+                        </p>
+
+                        <div id="expense-donut"
+                            class="donut"
+                            aria-hidden="true">
+
+                            <div class="donut-center">
+                                <span>Total Expenses</span>
+                                <strong id="donut-total">₱0.00</strong>
+                            </div>
+
+                        </div>
+
+                        <p id="chart-empty">
+                            No expenses for this month.
+                        </p>
+
+                        <ul id="chart-legend"
+                            class="chart-legend"
+                            aria-label="Expense category totals">
+                        </ul>
+
+                    </article>
+
+                    <article class="chart-card">
+
+                        <h3>Income vs. Expenses</h3>
+
+                        <p class="chart-subtitle">
+                            Your monthly financial performance
+                        </p>
+
+                        <div id="financial-bars" class="financial-bars"></div>
+
+                        <p id="chart-scale" class="chart-scale"></p>
+
+                        <p id="chart-insight" class="chart-insight"></p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- TRANSACTION ENTRY -->
+            <section id="transactions" class="transaction-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Manage Transactions</h2>
+                        <p class="section-description">
+                            Record your income and daily expenses.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="entry-grid">
+
+                    <!-- MONTHLY INCOME -->
+                    <section class="income-section panel">
+
+                        <div class="form-heading">
+                            <span class="form-icon income-icon"
+                                aria-hidden="true">↙</span>
+                            <h2>Set Monthly Income</h2>
+                        </div>
+
+                        <form id="income-form">
+
+                            <label for="income-input">
+                                Monthly Income (₱)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="income-input"
+                                placeholder="e.g. 15000"
+                                min="0"
+                                step="0.01"
+                                required
+                            >
+
+                            <button type="submit">Save Income</button>
+
+                            <p id="income-message" role="status"></p>
+
+                        </form>
+
+                    </section>
+
+                    <!-- ADD AND EDIT EXPENSE -->
+                    <section class="expense-section panel">
+
+                        <div class="form-heading">
+                            <span class="form-icon expense-icon"
+                                aria-hidden="true">↗</span>
+                            <h2>Add Expense</h2>
+                        </div>
+
+                        <form id="expense-form">
+
+                            <label for="expense-name">Expense Name</label>
+
+                            <input
+                                type="text"
+                                id="expense-name"
+                                placeholder="e.g. Lunch"
+                                maxlength="100"
+                                required
+                            >
+
+                            <label for="expense-amount">Amount (₱)</label>
+
+                            <input
+                                type="number"
+                                id="expense-amount"
+                                placeholder="e.g. 150"
+                                min="0.01"
+                                step="0.01"
+                                required
+                            >
+
+                            <label for="expense-category">
+                                Expense Category
+                            </label>
+
+                            <select id="expense-category" required></select>
+
+                            <button type="submit" id="expense-submit">
+                                Add Expense
+                            </button>
+
+                            <button
+                                type="button"
+                                id="cancel-edit"
+                                class="cancel-btn"
+                                hidden
+                            >
+                                Cancel Editing
+                            </button>
+
+                            <p id="expense-message" role="status"></p>
+
+                        </form>
+
+                    </section>
+
+                </div>
+
+
+                <!-- RECENT EXPENSES -->
+                <section class="recent-expenses panel">
+
+                    <h2>Recent Transactions</h2>
+
+                    <div class="filter-panel">
+
+                        <div class="filter-group search-group">
+
+                            <label for="search-expense">
+                                Search Expenses
+                            </label>
+
+                            <input
+                                type="search"
+                                id="search-expense"
+                                placeholder="Search transactions..."
+                                autocomplete="off"
+                            >
+
+                        </div>
+
+                        <div class="filter-group">
+
+                            <label for="filter-category">Category</label>
+
+                            <select id="filter-category"></select>
+
+                        </div>
+
+                        <div class="filter-group">
+
+                            <label for="sort-expenses">Sort By</label>
+
+                            <select id="sort-expenses">
+                                <option value="newest">Newest First</option>
+                                <option value="oldest">Oldest First</option>
+                                <option value="highest">Highest Amount</option>
+                                <option value="lowest">Lowest Amount</option>
+                                <option value="alphabetical">Name (A-Z)</option>
+                            </select>
+
+                        </div>
+
+                        <button type="button" id="clear-filters">
+                            Clear Filters
+                        </button>
+
+                    </div>
+
+                    <div class="results-summary" role="status">
+
+                        <p id="expense-count">Showing 0 of 0 expenses</p>
+
+                        <p>
+                            Filtered Total:
+                            <strong id="filtered-total">₱0.00</strong>
+                        </p>
+
+                    </div>
+
+                    <p id="empty-expenses" class="empty-state">
+                        No expenses recorded yet.
+                    </p>
+
+                    <p id="no-results" class="empty-state" hidden>
+                        No matching expenses found. Try changing your filters.
+                    </p>
+
+                    <div id="expense-list"></div>
+
+                </section>
+
+            </section>
+
+
+            <!-- BUDGET LIMITS -->
+            <section id="budget-limits" class="limits-section panel">
+
+                <h2>Monthly Budget Limits</h2>
+
+                <p class="section-description">
+                    Monitor your spending and stay within your planned budget.
+                </p>
+
+                <form id="limit-form">
+
+                    <div class="limit-form-grid">
+
+                        <div class="filter-group">
+
+                            <label for="limit-category">Select Category</label>
+
+                            <select id="limit-category" required></select>
+
+                        </div>
+
+                        <div class="filter-group">
+
+                            <label for="limit-amount">Spending Limit (₱)</label>
+
+                            <input
+                                type="number"
+                                id="limit-amount"
+                                placeholder="e.g. 3000"
+                                min="0.01"
+                                step="0.01"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <div class="limit-buttons">
+
+                        <button type="submit">
+                            Save Budget Limit
+                        </button>
+
+                        <button
+                            type="button"
+                            id="remove-limit"
+                            class="delete-btn"
+                            disabled
+                        >
+                            Remove Limit
+                        </button>
+
+                    </div>
+
+                    <p id="limit-message" role="status"></p>
+
+                </form>
+
+                <div id="budget-alert"
+                    class="budget-alert"
+                    role="status">
+                </div>
+
+                <div id="limit-list" class="limit-list"></div>
+
+            </section>
+
+
+            <!-- EXPENSE CATEGORIES -->
+            <section id="category-section" class="expense-categories panel">
+
+                <h2>Expense Categories</h2>
+
+                <p class="section-description">
+                    Breakdown of your monthly spending.
+                </p>
+
+                <div id="categories" class="categories"></div>
+
+            </section>
+
+
+            <!-- REPORTS AND EXPORT -->
+            <section id="reports" class="export-section panel">
+
+                <h2>Financial Reports</h2>
+
+                <p class="section-description">
+                    Export your records for Excel, Google Sheets,
+                    or personal record keeping.
+                </p>
+
+                <div class="export-info">
+
+                    <span class="file-icon" aria-hidden="true">CSV</span>
+
+                    <div>
+                        <strong id="export-month"></strong>
+                        <p id="export-details"></p>
+                    </div>
+
+                </div>
+
+                <div class="export-buttons">
+
+                    <button type="button"
+                        id="export-monthly"
+                        class="export-btn">
+                        ↓ Export Monthly Budget
+                    </button>
+
+                    <button type="button"
+                        id="export-filtered"
+                        class="export-btn secondary-export">
+                        ↓ Export Filtered Expenses
+                    </button>
+
+                </div>
+
+                <p id="export-message" role="status"></p>
+
+            </section>
+
+
+            <!-- MONTHLY BUDGET HISTORY -->
+            <section id="history" class="history-section panel">
+
+                <h2>Monthly Budget History</h2>
+
+                <p class="section-description">
+                    View and manage your previous monthly budgets.
+                </p>
+
+                <p id="empty-history" class="empty-state">
+                    No monthly budgets recorded yet.
+                </p>
+
+                <div id="history-list"></div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer>
+
+                <p>&copy; 2026 Budget Planner</p>
+
+                <p>Plan wisely. Spend consciously.</p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
